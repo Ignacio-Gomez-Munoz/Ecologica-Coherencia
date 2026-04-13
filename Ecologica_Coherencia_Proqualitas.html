@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El riesgo más alto de las organizaciones con propósito alto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde:      #1d4d2e;
+    --verde-m:    #2d6b42;
+    --verde-s:    #e8f2eb;
+    --verde-xs:   #f3f8f4;
+    --tierra:     #7a5c3a;
+    --tierra-s:   #faf4ec;
+    --tinta:      #1a1a18;
+    --gris-6:     #4a4a44;
+    --gris-3:     #9a9a94;
+    --gris-1:     #e4e4de;
+    --fondo:      #f9f8f4;
+    --blanco:     #ffffff;
+    --serif:      'Lora', Georgia, serif;
+    --sans:       'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--fondo);
+    color: var(--tinta);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--verde);
+    padding: 56px 48px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 28px;
+  }
+
+  .kicker-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    flex-shrink: 0;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.5vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  /* ── STAT BAR ── */
+  .stat-bar {
+    background: var(--verde-m);
+    padding: 28px 48px;
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 160px;
+    padding: 0 28px 0 0;
+    margin-right: 28px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .stat:last-child {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 1;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .stat-lbl {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.45;
+    max-width: 160px;
+    display: block;
+  }
+
+  /* ── CUERPO ── */
+  .cuerpo {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 32px 72px;
+  }
+
+  /* ── SECCIONES ── */
+  .bloque {
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fade-up 0.6s ease forwards;
+  }
+
+  .bloque:nth-child(1) { animation-delay: 0.08s; }
+  .bloque:nth-child(2) { animation-delay: 0.16s; }
+  .bloque:nth-child(3) { animation-delay: 0.24s; }
+  .bloque:nth-child(4) { animation-delay: 0.32s; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .bloque-num {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--verde-m);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .bloque h2 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.8vw, 26px);
+    font-weight: 400;
+    line-height: 1.28;
+    color: var(--tinta);
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .bloque p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--gris-6);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .bloque p:last-child { margin-bottom: 0; }
+  .bloque p strong { color: var(--tinta); font-weight: 400; }
+
+  hr.sep {
+    border: none;
+    border-top: 1px solid var(--gris-1);
+    margin-bottom: 56px;
+  }
+
+  /* ── PULLQUOTE ── */
+  .pullquote {
+    background: var(--verde-xs);
+    border-left: 3px solid var(--verde-m);
+    border-radius: 0 10px 10px 0;
+    padding: 22px 24px;
+    margin: 24px 0;
+  }
+
+  .pullquote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--verde);
+    line-height: 1.55;
+    margin-bottom: 0;
+  }
+
+  /* ── TRES TENSIONES ── */
+  .tensiones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .tension {
+    background: var(--blanco);
+    border: 1px solid var(--gris-1);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    align-items: start;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .tension:hover {
+    border-color: var(--verde-m);
+    transform: translateX(3px);
+  }
+
+  .tension-ico {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--verde-s);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tension-ico svg {
+    width: 15px; height: 15px;
+    stroke: var(--verde-m);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tension h4 {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--tinta);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+
+  .tension p {
+    font-size: 13px;
+    color: var(--gris-3);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 0;
+    max-width: 100%;
+  }
+
+  /* ── SERVICIOS PQ ── */
+  .servicios {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 24px;
+    border: 1px solid var(--gris-1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .servicio {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gris-1);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--blanco);
+    transition: background 0.2s;
+  }
+
+  .servicio:last-child { border-bottom: none; }
+  .servicio:hover { background: var(--verde-xs); }
+
+  .serv-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--verde-m);
+    background: var(--verde-s);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .serv-titulo {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--tinta);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .serv-desc {
+    font-size: 13px;
+    color: var(--gris-3);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── DATO DESTACADO ── */
+  .dato-destacado {
+    background: var(--tierra-s);
+    border: 1px solid rgba(122,92,58,0.15);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 24px 0;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .dato-num-big {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 400;
+    color: var(--tierra);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .dato-txt h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tinta);
+    margin-bottom: 4px;
+  }
+
+  .dato-txt p {
+    font-size: 13px;
+    color: var(--tierra);
+    font-weight: 300;
+    line-height: 1.55;
+    margin-bottom: 0;
+    max-width: 100%;
+  }
+
+  /* ── CIERRE ── */
+  .cierre {
+    background: var(--verde);
+    padding: 52px 48px 56px;
+  }
+
+  .cierre-kicker {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .cierre h2 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 400;
+    line-height: 1.3;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    max-width: 460px;
+  }
+
+  .cierre-txt {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.48);
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .c-fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .c-ico {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .c-ico svg {
+    width: 14px; height: 14px;
+    stroke: rgba(255,255,255,0.55);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .c-lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.25);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .c-val {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+  }
+
+  .c-val a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+
+  .c-val a:hover { border-color: rgba(255,255,255,0.45); }
+
+  .firma {
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .firma-nombre {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .firma-rol {
+    font-size: 11px;
+    color: rgba(255,255,255,0.28);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  .pq-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 24px; }
+    .stat-bar { padding: 24px; flex-direction: column; gap: 20px; }
+    .stat { border-right: none; margin-right: 0; padding-right: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
+    .stat:last-child { border-bottom: none; padding-bottom: 0; }
+    .cuerpo { padding: 48px 20px 56px; }
+    .cierre { padding: 44px 24px 48px; }
+    .dato-destacado { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-kicker">
+    <div class="kicker-dot"></div>
+    Proqualitas · Perspectiva Organizacional
+  </div>
+  <h1>El riesgo más alto de las organizaciones <em>con propósito alto</em></h1>
+  <p class="hero-sub">Cuando la misión está en el centro del negocio, la brecha entre lo que se declara y lo que se vive no es solo un problema cultural. Es una amenaza al corazón de lo que la empresa es.</p>
+</header>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat">
+    <span class="stat-num">60%</span>
+    <span class="stat-lbl">de los colaboradores percibe que su organización no es del todo coherente</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">52%</span>
+    <span class="stat-lbl">percibe incoherencia entre lo que la empresa promete y lo que realmente entrega</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">+38pt</span>
+    <span class="stat-lbl">de diferencia en recomendación como lugar para trabajar entre empresas coherentes e incoherentes</span>
+  </div>
+</div>
+
+<!-- CUERPO -->
+<main class="cuerpo">
+
+  <!-- BLOQUE 1 -->
+  <div class="bloque">
+    <span class="bloque-num">01 · El problema</span>
+    <h2>Cuando el propósito no llega a la operación</h2>
+    <p>Las organizaciones con misiones poderosas tienen más que ganar con la coherencia — y más que perder cuando falla. No es un problema de intención. Es la distancia entre lo que se declara arriba y lo que se vive abajo, en cada faena, en cada turno, en cada decisión de terreno.</p>
+
+    <div class="pullquote">
+      <p>"Solo el 15% de los colaboradores en Chile percibe que el propósito de su empresa se refleja en acciones concretas hacia ellos, sus clientes y la sociedad."</p>
+    </div>
+
+    <p>En empresas donde el propósito es el producto mismo — donde la promesa externa es también la identidad interna — esa brecha se siente de forma más aguda. Y sus consecuencias tampoco se quedan dentro: impactan la credibilidad, la marca empleadora y la consistencia del servicio.</p>
+  </div>
+
+  <hr class="sep">
+
+  <!-- BLOQUE 2 -->
+  <div class="bloque">
+    <span class="bloque-num">02 · Las tensiones</span>
+    <h2>Tres fricciones que aparecen cuando una organización crece sin descuidar su ADN</h2>
+
+    <div class="tensiones">
+      <div class="tension">
+        <div class="tension-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h4>Discurso y práctica: la coherencia que se prueba en terreno</h4>
+          <p>Los valores declarados en una sala de directorio llegan al operario de faena a través de su supervisor directo. Si ese líder no tiene las herramientas para encarnar el propósito bajo presión, el discurso se queda en el cartel.</p>
+        </div>
+      </div>
+      <div class="tension">
+        <div class="tension-ico">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h4>Oficina y faena: dos realidades que pueden separarse</h4>
+          <p>La brecha entre los equipos operativos — que gestionan residuos en terreno, con condiciones físicas y ritmos propios — y la plana administrativa puede generar silos silenciosos que erosionan la identidad de marca desde adentro.</p>
+        </div>
+      </div>
+      <div class="tension">
+        <div class="tension-ico">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <h4>Crecimiento y cultura: escalar sin diluirse</h4>
+          <p>Nuevos ejecutivos, nuevas gerencias, nuevos mercados. Cada incorporación es una oportunidad — y un riesgo. ¿Cómo se preserva el ADN cuando la organización se mueve más rápido de lo que puede transferir su cultura?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dato-destacado">
+      <span class="dato-num-big">70%</span>
+      <div class="dato-txt">
+        <h4>del compromiso de un equipo depende de su líder directo</h4>
+        <p>No de la estrategia corporativa ni del propósito declarado. Del supervisor que está ahí, todos los días. — Gallup</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- BLOQUE 3 -->
+  <div class="bloque">
+    <span class="bloque-num">03 · Lo que hacemos</span>
+    <h2>Tres líneas de acompañamiento para organizaciones con propósito</h2>
+    <p>En Proqualitas llevamos más de 30 años trabajando con organizaciones en Chile — desde la minería y la acuicultura hasta la industria forestal y de servicios. Entendemos la distancia entre la oficina y la faena, y sabemos cómo acortarla sin perder identidad.</p>
+
+    <div class="servicios">
+      <div class="servicio">
+        <span class="serv-badge">Coherencia</span>
+        <div>
+          <p class="serv-titulo">COHERENTIA® — Diagnóstico de coherencia organizacional</p>
+          <p class="serv-desc">Medimos la alineación entre lo que la organización declara y lo que sus personas viven en 9 dimensiones clave. Identificamos las tensiones invisibles antes de que se conviertan en problemas visibles.</p>
+        </div>
+      </div>
+      <div class="servicio">
+        <span class="serv-badge">Liderazgo</span>
+        <div>
+          <p class="serv-titulo">Liderazgo 4D — Para contextos de alta exigencia operacional</p>
+          <p class="serv-desc">Formamos a los supervisores y líderes de primera línea para que encuadren el propósito con sentido, gestionen bajo presión y construyan equipos comprometidos — sin importar lo que diga la oficina central.</p>
+        </div>
+      </div>
+      <div class="servicio">
+        <span class="serv-badge">Formación</span>
+        <div>
+          <p class="serv-titulo">Power Skills vía SENCE — Sin costo directo para la organización</p>
+          <p class="serv-desc">Desarrollamos las habilidades que hacen sostenible el crecimiento — agilidad, comunicación efectiva, adaptabilidad — con financiamiento SENCE que convierte el presupuesto de capacitación en inversión real.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- CIERRE -->
+<footer class="cierre">
+  <span class="cierre-kicker">Conversemos</span>
+  <h2>Si algo de esto resuena con lo que estás construyendo</h2>
+  <p class="cierre-txt">Sin agenda. Solo una conversación sobre cómo otras organizaciones con propósito han navegado estos mismos desafíos.</p>
+
+  <div class="contacto">
+    <div class="c-fila">
+      <div class="c-ico">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div>
+        <span class="c-lbl">Teléfono</span>
+        <span class="c-val"><a href="tel:+56992827933">+56 9 9282 7933</a></span>
+      </div>
+    </div>
+    <div class="c-fila">
+      <div class="c-ico">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <span class="c-lbl">Correo</span>
+        <span class="c-val"><a href="mailto:ignacio.gomuz@gmail.com">ignacio.gomuz@gmail.com</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="firma">
+    <div>
+      <p class="firma-nombre">Ignacio Gómez</p>
+      <p class="firma-rol">Business Partner — Proqualitas</p>
+    </div>
+    <span class="pq-badge">Proqualitas · +30 años</span>
+  </div>
+</footer>
+
+</body>
+</html>
